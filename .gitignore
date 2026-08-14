@@ -1,0 +1,51 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Downloaded model weights and encoders
+*.pt
+*.onnx
+*.ts
+
+# ROS bag data and generated videos
+*.db3
+*.mcap
+*.mp4
+
+# Generated logs and local run outputs
+*.stdout.log
+*.stderr.log
+vehicle_domain_full.*.log
+/_*/
+/_*.png
+/batch_failure_test_output/
+/batch_smoke_data/
+/batch_smoke_output/
+/demo2_analysis_*/
+/hybrid_demo2_smoke_*/
+/hybrid_interval*_smoke_*/
+/text3_demo2_smoke_*/
+/visual_prompt_demo2_smoke_*/
+/yoloe_batch_output_*/
+/yoloe_full_test_*/
+/yoloe_smoke_output_*/
+
+# Experimental reports/logs; keep the active prompt profiles explicitly
+/visual_prompt_profiles/reference_evaluation_*experiment.json
+/visual_prompt_profiles/reference_evaluation_before_*.json
+/visual_prompt_profiles/reference_evaluation_phone_*.json
+/visual_prompt_profiles/reference_evaluation_redraw.*.log
+/visual_prompt_profiles/reference_evaluation_second_redraw.*.log
+/visual_prompt_profiles/default/
+
+# Keep deployable vehicle references, but do not publish raw phone photos/screenshots
+/reference_photos/IMG_*.JPG
+/reference_photos/*.png
+!/reference_photos/rosbag_*.png
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

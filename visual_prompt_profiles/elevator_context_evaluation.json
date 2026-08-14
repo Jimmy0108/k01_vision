@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "evaluated_at": "2026-08-11",
+  "weights": "yoloe-26s-seg.pt",
+  "imgsz": 640,
+  "target_definition": "Complete elevator entrance: both doors, central call/floor panel, and necessary surrounding frame.",
+  "sample_sets": {
+    "positive": {
+      "bag": "camera_20260803_154444",
+      "start_frame": 1530,
+      "frames": 180,
+      "sampled_every": 3,
+      "sample_count": 60
+    },
+    "blue_negative": {
+      "bag": "camera_20260803_160427",
+      "start_frame": 0,
+      "frames": 300,
+      "sampled_every": 3,
+      "sample_count": 100
+    },
+    "metal_negative": {
+      "bag": "camera_20260803_160007",
+      "start_frame": 0,
+      "frames": 300,
+      "sampled_every": 3,
+      "sample_count": 100
+    }
+  },
+  "findings": {
+    "none_mapped_board_prompts": "Adding bulletin-board distractors produced extra hidden detections but did not reduce the positive elevator outputs.",
+    "fixed_geometry": "Rejected because the true 640x480 entrance reference has height/width about 0.79 and bottom y about 0.75 of the frame.",
+    "elevator_lobby_at_0_15": {
+      "positive_frames": "9/60",
+      "blue_negative_frames": "62/100",
+      "metal_negative_frames": "2/100"
+    },
+    "elevator_hall_at_0_593": {
+      "positive_frames": "49/60",
+      "blue_negative_frames": "27/100",
+      "metal_negative_frames": "0/100",
+      "rejected_as_final_mask": "Its mask often represents the whole hall or blue wall; useful only as context."
+    },
+    "elevator_number_display_at_0_15_full_hybrid_vocabulary": {
+      "positive_frames": "134/180",
+      "blue_negative_frames": "4/300",
+      "metal_negative_frames": "1/300"
+    }
+  },
+  "selected_strategy": {
+    "visual_prompt_internal_class": "elevator door",
+    "visible_output_class": "elevator entrance",
+    "hidden_context_prompts": ["elevator number display"],
+    "context_confidence": 0.15,
+    "gate": "same-frame confirmation",
+    "context_is_filtered_by_min_box_area": false
+  },
+  "full_hybrid_comparison": {
+    "old_elevator_lobby_gate": {
+      "positive_instances_180_frames": 25,
+      "blue_negative_instances_300_frames": 222,
+      "metal_negative_instances_300_frames": 3
+    },
+    "selected_number_display_gate": {
+      "positive_instances_180_frames": 45,
+      "blue_negative_instances_300_frames": 0,
+      "metal_negative_instances_300_frames": 5,
+      "overall_fps_range": "29.32-30.14",
+      "model_pipeline_fps_range": "44.09-44.59"
+    }
+  },
+  "limitations": [
+    "The number-display prompt currently reacts to site-specific elevator-side signage/columns, so transfer to another building is not guaranteed.",
+    "These frame ranges are strongly correlated video samples and are not a final independent test set.",
+    "Five metal-scene false instances remain; hard-negative fine-tuning is the durable general solution."
+  ]
+}

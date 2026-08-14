@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "weights": ".\\yoloe-26s-seg.pt",
+  "device": "cuda:0",
+  "imgsz": 640,
+  "status": "Vehicle-domain experiment: tight water dispenser and complete two-door elevator entrance",
+  "classes": {
+    "water dispenser": [],
+    "elevator door": []
+  },
+  "selected_references": {
+    "water dispenser": {
+      "image": "rosbag_water_bag07_f3800.png",
+      "object_index": 0,
+      "bbox": [244, 22, 337, 282],
+      "recommended_confidence": 0.2,
+      "selection_note": "Tight vehicle-camera crop of the dispenser; 0.20 retains the target while suppressing elevator-scene false positives seen at 0.10."
+    },
+    "elevator door": {
+      "image": "rosbag_elevator_bag02_f1620.png",
+      "object_index": 0,
+      "bbox": [299, 110, 615, 360],
+      "recommended_confidence": 0.03,
+      "selection_note": "Complete two-door entrance including seams, frames, and the center call panel; the vehicle-domain match requires the previously measured 0.03 threshold."
+    }
+  }
+}
